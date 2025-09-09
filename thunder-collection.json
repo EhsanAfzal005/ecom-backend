@@ -1,0 +1,143 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Ecom Backend API",
+  "dateExported": "2025-09-09",
+  "requests": [
+    {
+      "name": "Register User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Login User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Create Product",
+      "method": "POST",
+      "url": "http://localhost:5000/api/products",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"iPhone 15\",\n  \"description\": \"Latest iPhone model\",\n  \"price\": 1200,\n  \"countInStock\": 5\n}"
+      }
+    },
+    {
+      "name": "Get All Products",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products"
+    },
+    {
+      "name": "Get Product By ID",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/{{productId}}"
+    },
+    {
+      "name": "Create Order",
+      "method": "POST",
+      "url": "http://localhost:5000/api/orders",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"orderItems\": [\n    {\n      \"product\": \"{{productId}}\",\n      \"name\": \"iPhone 15\",\n      \"qty\": 1,\n      \"price\": 1200\n    }\n  ],\n  \"shippingAddress\": {\n    \"address\": \"123 Main St\",\n    \"city\": \"NYC\",\n    \"postalCode\": \"10001\",\n    \"country\": \"USA\"\n  },\n  \"paymentMethod\": \"COD\",\n  \"totalAmount\": 1200\n}"
+      }
+    },
+    {
+      "name": "Get My Orders",
+      "method": "GET",
+      "url": "http://localhost:5000/api/orders/myorders",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    },
+    {
+      "name": "Get Order By ID",
+      "method": "GET",
+      "url": "http://localhost:5000/api/orders/{{orderId}}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    },
+    {
+      "name": "Mark Order as Paid",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/orders/{{orderId}}/pay",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    },
+    {
+      "name": "Mark Order as Delivered",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/orders/{{orderId}}/deliver",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "token",
+      "value": ""
+    },
+    {
+      "name": "productId",
+      "value": ""
+    },
+    {
+      "name": "orderId",
+      "value": ""
+    }
+  ]
+}
